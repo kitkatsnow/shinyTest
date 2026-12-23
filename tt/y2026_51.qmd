@@ -1,0 +1,30 @@
+---
+title: "51"
+format: html
+editor: source
+filters:
+  - shinylive
+---
+
+```{r}
+#| echo: false
+if(exists("startRun")){
+  fortunes::fortune()
+} else{
+  source(here::here("scripts","startHere.R"))  
+}
+
+tt <- tidytuesdayR::tt_load(2026, week = 51)
+df <- tt$treasure
+write_csv(df,here::here("tt","data","2026_51_treasure.csv"))
+```
+
+```{r}
+df |> 
+ggplot(aes(x=Country, y=n)) +
+  geom_bar(stat = "identity")
+```
+<iframe src="ttExplorerRendered/index.html"
+        style="width: 100%; height: 700px; border: 0;"
+        title="My Shinylive app"></iframe>
+
